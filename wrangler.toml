@@ -6,3 +6,6 @@ compatibility_date = "2026-12-25"
 directory = "./"
 binding = "ASSETS"
 
+[[kv_namespaces]]
+binding = "IALA"
+id = "5322a337f3ce4f22a7f58f8170503207"
