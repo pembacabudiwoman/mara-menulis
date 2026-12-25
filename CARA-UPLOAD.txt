@@ -1,0 +1,34 @@
+UNIVERSEKU — cara pasang online (Cloudflare Pages)
+
+A. PASANG APP (wajib)
+1. Ekstrak zip ini. Hasilnya satu folder berisi index.html, _worker.js, dst.
+2. dash.cloudflare.com -> Workers & Pages -> Create -> Pages -> Upload assets.
+3. Isi nama project (mis. universeku-saya), lalu upload FOLDER hasil ekstrak (bukan zip-nya).
+4. Deploy. Buka linknya (nama-project.pages.dev).
+
+B. SINKRON ANTAR PERANGKAT (opsional, gratis, tanpa kartu kredit)
+1. Dashboard -> Storage & Databases -> KV -> Create instance/namespace. Beri nama bebas (mis. iala-data).
+2. Workers & Pages -> klik project-mu -> Settings -> Bindings -> Add -> KV namespace.
+   Variable name: IALA  (huruf besar semua, harus persis)
+   KV namespace: pilih yang tadi dibuat. Save.
+3. Deploy ulang: Deployments -> Create new deployment -> upload folder yang sama lagi.
+   (Binding baru baru aktif setelah deploy berikutnya.)
+4. Di app: Beranda -> tombol "Sinkron" -> Buat kode acak -> Aktifkan.
+5. Di perangkat lain: buka link yang sama -> Sinkron -> masukkan KODE YANG SAMA -> pilih "Pakai versi cloud".
+
+Catatan sinkron:
+- Kode sinkron = kunci datamu. Jangan dibagikan. Simpan di tempat aman.
+- Perubahan terkirim sekitar 15 detik setelah kamu berhenti mengedit, dan dicek saat app dibuka.
+- Kalau dua perangkat mengubah data bersamaan, app menanyakan versi mana yang dipakai.
+- Batas gratis Cloudflare KV: sekitar 1.000 penyimpanan per hari. Cukup untuk pemakaian biasa.
+- Data maksimal 24 MB. Kalau foto terlalu banyak, kecilkan atau pakai Cadangkan/Pulihkan.
+- Tetap sesekali tekan Cadangkan sebagai jaga-jaga.
+
+C. PASANG KE LAYAR UTAMA
+Safari -> Share -> Add to Home Screen.
+
+D. UPDATE VERSI BARU
+Create new deployment di project yang sama, upload folder baru. Link dan data tetap.
+
+C. PANDUAN LENGKAP (hanya untuk dibaca)
+Di dalam zip ada dua file panduan: TUTORIAL-UNIVERSEKU-ID.md (Indonesia) dan TUTORIAL-UNIVERSEKU-EN.md (English). Buka dengan aplikasi catatan atau teks apa saja. Boleh dihapus dari folder sebelum upload; app tetap jalan tanpa keduanya.
