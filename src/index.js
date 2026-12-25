@@ -26,11 +26,16 @@ export default {
         });
       }
 
-      const key = "mara:data";
+      const code =
+        url.searchParams.get("code") ||
+        url.searchParams.get("key") ||
+        request.headers.get("X-Sync-Code") ||
+        "default";
+      const key = `mara:data:${code}`;
 
       if (request.method === "GET") {
         const raw = await env.IALA.get(key);
-        return new Response(raw ?? JSON.stringify({ ok: true, data: null }), {
+        return new Response(raw ?? "null", {
           status: 200,
           headers: { "Content-Type": "application/json" },
         });
